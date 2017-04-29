@@ -110,12 +110,6 @@ nginx['ssl_certificate_key'] = "/etc/letsencrypt/live/<GITLAB_URL>/privkey.pem"
 sudo gitlab-ctl reconfigure
 ```
 
-### Enable Firewall
-
-```bash
-sudo ufw allow https
-```
-
 ### Autorenew Certs
 
 ```bash
@@ -126,4 +120,10 @@ sudo crontab -e
 ```bash
 0 */12 * * * /usr/bin/letsencrypt renew >> /var/log/le-renew.log
 5 */12 * * * /usr/bin/gitlab-ctl restart nginx
+```
+
+### Enable Firewall
+
+```bash
+sudo ufw allow https
 ```

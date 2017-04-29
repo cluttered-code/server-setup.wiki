@@ -1,2 +1,3 @@
-Welcome to the server-setup wiki!
-[Initial Setup](Initial-Setup)
+# Server Setup Wiki
+
+1. [Initial Setup](Initial-Setup)

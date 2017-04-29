@@ -34,7 +34,7 @@ sudo nano /etc/gitlab/gitlab.rb
 
 **Change line**
 ```bash
-external_url 'http://gitlab.<GITLAB_URL>' #http://gitlab.example.com
+external_url 'http://<GITLAB_URL>' #http://gitlab.example.com
 ```
 
 ```bash
@@ -44,7 +44,7 @@ sudo gitlab-ctl reconfigure
 ## Enable Firewall
 
 ```bash
-sudo ufw allow http
+sudo ufw allow https
 ```
 
 ## First Time Login
@@ -65,3 +65,53 @@ sudo ufw allow http
     * Choose One:
         * Uncheck 'sign-up enabled'
         * Add domain to whitelisted domains
+
+## SSL Encryption (Optional)
+
+### Install letsencrypt Certbot
+
+```bash
+sudo apt install -y letsencrypt
+```
+
+### Generate Certs
+
+```bash
+sudo mkdir -p /var/www/letsencrypt
+sudo nano /etc/gitlab/gitlab.rb
+```
+
+**Edit line**
+```bash
+nginx['custom_gitlab_server_config'] = "location ^~ /.well-known { root /var/www/letsencrypt; }"
+```
+
+```bash
+sudo gitlab-ctl reconfigure
+sudo letsencrypt certonly -a webroot -w /var/www/letsencrypt -d <GITLAB_URL>
+```
+**Provide valid email for notifications**
+
+### Update Gitlab Config
+
+```bash
+sudo nano /etc/gitlab/gitlab.rb
+```
+
+**Edits lines**
+```bash
+external_url 'https://<GITLAB_URL>'
+nginx['redirect_http_to_https'] = true
+nginx['ssl_certificate'] = "/etc/letsencrypt/live/<GITLAB_URL>/fullchain.pem"
+nginx['ssl_certificate_key'] = "/etc/letsencrypt/live/<GITLAB_URL>/privkey.pem"
+```
+
+```bash
+sudo gitlab-ctl reconfigure
+```
+
+### Enable Firewall
+
+```bash
+sudo ufw allow https
+```

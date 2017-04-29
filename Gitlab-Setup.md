@@ -22,9 +22,8 @@ sudo apt install -y ca-certificates curl openssh-server postgresql-contrib postf
 ## Install Gitlab CE
 
 ```bash
-cd /tmp
 curl -sS https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.deb.sh | sudo bash
-sudo apt-get install -y gitlab-ce
+sudo apt install -y gitlab-ce
 ```
 
 ## Setup URL
@@ -33,7 +32,10 @@ sudo apt-get install -y gitlab-ce
 sudo nano /etc/gitlab/gitlab.rb
 ```
 
-**Change line:** external_url '<GITLAB_URL>' (http://gitlab.example.com)
+**Change line**
+```bash
+external_url 'http://gitlab.<GITLAB_URL>' #http://gitlab.example.com
+```
 
 ```bash
 sudo gitlab-ctl reconfigure
@@ -54,3 +56,12 @@ sudo ufw allow http
 3. Login with the following credentials:
     * **Username:** root
     * **Password:** <PASSWORD_SET_IN_PROMPT>
+
+## Secure Registration
+
+1. Click 'Admin area'
+2. Click Gear icon
+3. Click 'Settings'
+    * Choose One:
+        * Uncheck 'sign-up enabled'
+        * Add domain to whitelisted domains

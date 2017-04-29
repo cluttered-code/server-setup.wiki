@@ -1,5 +1,4 @@
 # Gitlab CE Setup
-
 ## Hardware Requirements
 
 **Recommended**

@@ -1,3 +1,9 @@
 # Server Setup Wiki
 
-1. [Initial Setup](Initial-Setup)
+## Prerequisite
+
+[Initial Setup](Initial-Setup)
+
+## Applications
+
+[Gitlab](Gitlab-Setup)

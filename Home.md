@@ -6,5 +6,5 @@
 
 ## Applications
 
-[Gitlab](Gitlab-Setup)
-[Docker](Docker-Setup)
+* [Gitlab](Gitlab-Setup)
+* [Docker](Docker-Setup)

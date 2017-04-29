@@ -44,7 +44,7 @@ sudo gitlab-ctl reconfigure
 ## Enable Firewall
 
 ```bash
-sudo ufw allow https
+sudo ufw allow http
 ```
 
 ## First Time Login
@@ -66,7 +66,7 @@ sudo ufw allow https
         * Uncheck 'sign-up enabled'
         * Add domain to whitelisted domains
 
-## SSL Encryption (Optional)
+## Free SSL Encryption (Optional)
 
 ### Install letsencrypt Certbot
 
@@ -114,4 +114,16 @@ sudo gitlab-ctl reconfigure
 
 ```bash
 sudo ufw allow https
+```
+
+### Autorenew Certs
+
+```bash
+sudo crontab -e
+```
+
+**Add lines**
+```bash
+0 */12 * * * /usr/bin/letsencrypt renew >> /var/log/le-renew.log
+5 */12 * * * /usr/bin/gitlab-ctl restart nginx
 ```

@@ -2,7 +2,7 @@
 
 ## Install Docker
 
-[Setup Docker](Setup-Docker)
+[Setup Docker](Docker-Setup)
 
 ## Create Configuration Directory
 

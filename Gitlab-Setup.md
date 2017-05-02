@@ -25,7 +25,7 @@ curl -sS https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/scrip
 sudo apt install -y gitlab-ce
 ```
 
-## Setup URL
+### Setup URL
 
 ```bash
 sudo nano /etc/gitlab/gitlab.rb
@@ -40,13 +40,13 @@ external_url 'http://<GITLAB_URL>' #http://gitlab.example.com
 sudo gitlab-ctl reconfigure
 ```
 
-## Enable Firewall
+### Enable Firewall
 
 ```bash
 sudo ufw allow http
 ```
 
-## First Time Login
+### First Time Login
 
 1. **In Browser:** `http://<GITLAB_URL>`
 
@@ -56,7 +56,7 @@ sudo ufw allow http
     * **Username:** root
     * **Password:** <PASSWORD_SET_IN_PROMPT>
 
-## Secure Registration
+### Secure Registration
 
 1. Click 'Admin area'
 2. Click Gear icon
@@ -125,4 +125,29 @@ sudo crontab -e
 
 ```bash
 sudo ufw allow https
+```
+
+## Enable Docker Container Registry (Optional)
+
+### Generate SSL Certs
+
+```bash
+sudo letsencrypt certonly -a webroot -w /var/www/letsencrypt -d <REGISTRY_URL> #https://registry.example.com
+```
+
+### Update Gitlab Config
+
+```bash
+sudo nano /etc/gitlab/gitlab.rb
+```
+
+**Edits lines**
+```bash
+registry_external_url 'https://<REGISTRY_URL>'
+registry_nginx['ssl_certificate'] = "/etc/letsencrypt/live/<REGISTRY_URL>/fullchain.pem"
+registry_nginx['ssl_certificate_key'] = "/etc/letsencrypt/live/<REGISTRY_URL>/privkey.pem"
+```
+
+```bash
+sudo gitlab-ctl reconfigure
 ```

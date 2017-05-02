@@ -18,6 +18,12 @@ sudo docker run -d --name gitlab-runner --restart always \
   -v /var/run/docker.sock:/var/run/docker.sock \
   gitlab/gitlab-runner:alpine
 ```
+
+## Register Runner
+
+```bash
+sudo docker exec -it gitlab-runner gitlab-runner register
+```
 **Follow Prompts**
 
 ## Obtain Registration Token

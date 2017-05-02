@@ -132,7 +132,8 @@ sudo ufw allow https
 ### Generate SSL Certs
 
 ```bash
-sudo letsencrypt certonly -a webroot -w /var/www/letsencrypt -d <REGISTRY_URL> #https://registry.example.com
+#registry.example.com
+sudo letsencrypt certonly -a webroot -w /var/www/letsencrypt -d <REGISTRY_URL>
 ```
 
 ### Update Gitlab Config

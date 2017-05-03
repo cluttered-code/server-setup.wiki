@@ -13,7 +13,7 @@ sudo mkdir -p /srv/gitlab-runner/config
 ## Run Gitlab-Runner in Docker
 
 ```bash
-sudo docker run -d --name gitlab-runner --restart always \
+docker run -d --name gitlab-runner --restart always \
   -v /srv/gitlab-runner/config:/etc/gitlab-runner \
   -v /var/run/docker.sock:/var/run/docker.sock \
   gitlab/gitlab-runner:alpine
@@ -22,7 +22,7 @@ sudo docker run -d --name gitlab-runner --restart always \
 ## Register Runner
 
 ```bash
-sudo docker exec -it gitlab-runner gitlab-runner register
+docker exec -it gitlab-runner gitlab-runner register
 ```
 **Follow Prompts**
 
@@ -35,7 +35,7 @@ sudo docker exec -it gitlab-runner gitlab-runner register
 ## Register Gitlab-Runner
 
 ```bash
-sudo docker exec -it gitlab-runner gitlab-runner register
+docker exec -it gitlab-runner gitlab-runner register
 ```
 
 ## Change Configuration
@@ -44,7 +44,12 @@ sudo docker exec -it gitlab-runner gitlab-runner register
 sudo nano /srv/gitlab-runner/config/config.toml
 ```
 
-**Set Concurrency**
+**Edit lines**
+```bash
+volumes = ["/cache", "/var/run/docker.sock:/var/run/docker.sock"]
+```
+
+**Set Concurrency (Optional)**
 ```bash
 concurrent = 2
 ```

@@ -53,3 +53,9 @@ volumes = ["/cache", "/var/run/docker.sock:/var/run/docker.sock"]
 ```bash
 concurrent = 2
 ```
+
+## Cleanup All Exited Containers
+
+```bash
+docker ps -a | grep Exit | cut -d ' ' -f 1 | xargs docker rm
+```

@@ -56,3 +56,9 @@ minikube delete
 ```bash
 minikube dashboard
 ```
+
+## kubectl Context
+
+```bash
+kubectl config use-context minikube
+```

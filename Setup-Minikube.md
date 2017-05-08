@@ -39,10 +39,22 @@ curl -Lo minikube https://storage.googleapis.com/minikube/releases/v0.18.0/minik
 minikube start
 ```
 
-### Setup Private Registry
+## Setup Private Registry
 
 ```bash
 kubectl create secret docker-registry gitlab-registry --docker-server=registry.cluttered-code.com --docker-username=root --docker-password=<PASSWORD> --docker-email=noreply@gitlab.cluttered-code.com
+```
+
+## Add Heapster Addon
+
+```bash
+minikube addons enable heapster
+```
+
+### View Heapster
+
+```bash
+minkube addons open heapster
 ```
 
 ## Stop minikube

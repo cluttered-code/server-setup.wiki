@@ -42,7 +42,7 @@ minikube start
 ### Setup Private Registry
 
 ```bash
-kubectl create secret docker-registry gitlab-registry --docker-server=registry.cluttered-code.com --docker-username=root --docker-password=<PASSWORD>
+kubectl create secret docker-registry gitlab-registry --docker-server=registry.cluttered-code.com --docker-username=root --docker-password=<PASSWORD> --docker-email=noreply@gitlab.cluttered-code.com
 ```
 
 ## Stop minikube

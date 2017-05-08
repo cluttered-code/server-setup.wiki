@@ -54,7 +54,7 @@ minikube addons enable heapster
 ### View Heapster
 
 ```bash
-minkube addons open heapster
+minikube addons open heapster
 ```
 
 ## Stop minikube

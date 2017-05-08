@@ -23,7 +23,7 @@ curl -LO https://storage.googleapis.com/kubernetes-release/release/$(curl -s htt
 ### Enable Autocompletion
 
 ```bash
-echo "source <(kubectl completion bash)" >> ~/.bashrc
+echo "\nsource <(kubectl completion bash)" >> ~/.bashrc
 source ~/.bashrc
 ```
 

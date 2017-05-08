@@ -39,6 +39,12 @@ curl -Lo minikube https://storage.googleapis.com/minikube/releases/v0.18.0/minik
 minikube start
 ```
 
+### Setup Private Registry
+
+```bash
+kubectl create secret docker-registry gitlab-registry --docker-server=registry.cluttered-code.com --docker-username=root --docker-password=<PASSWORD>
+```
+
 ## Stop minikube
 
 ```bash

@@ -51,12 +51,6 @@ kubectl create secret docker-registry gitlab-registry --docker-server=registry.c
 minikube addons enable heapster
 ```
 
-### View Heapster
-
-```bash
-minikube addons open heapster
-```
-
 ## Stop minikube
 
 ```bash

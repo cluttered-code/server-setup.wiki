@@ -39,6 +39,11 @@ curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/miniku
 minikube start
 ```
 
+## Enable Docker in Minikube
+```bash
+eval $(minikube docker-env)
+```
+
 ## Setup Private Registry
 
 ```bash

@@ -46,6 +46,7 @@ sudo nano /srv/gitlab-runner/config/config.toml
 
 **Edit lines**
 ```bash
+privileged = true
 volumes = ["/cache", "/var/run/docker.sock:/var/run/docker.sock"]
 ```
 

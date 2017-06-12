@@ -116,9 +116,10 @@ sudo crontab -e
 ```
 
 **Add lines**
+update the ssl certs on @ 2am the 15th of every other month
 ```bash
-0 */12 * * * /usr/bin/letsencrypt renew >> /var/log/le-renew.log
-5 */12 * * * /usr/bin/gitlab-ctl restart nginx
+0 2 15 */2 * /usr/bin/letsencrypt renew >> /var/log/le-renew.log
+5 2 15 */2 * /usr/bin/gitlab-ctl restart nginx
 ```
 
 ### Enable Firewall

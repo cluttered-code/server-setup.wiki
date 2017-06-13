@@ -116,7 +116,7 @@ sudo crontab -e
 ```
 
 **Add lines**
-request update at 3am everyday (only actually renews ~30 days)
+request update at 3am everyday (only actually renews ~90 days)
 ```bash
 0 3 * * * /usr/bin/letsencrypt renew >> /var/log/le-renew.log
 5 3 * * * /usr/bin/gitlab-ctl restart nginx
